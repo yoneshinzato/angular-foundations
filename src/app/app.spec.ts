@@ -22,10 +22,10 @@ describe('App', () => {
     expect(app.title).toEqual('joes-robot-shop');
   });
 
-  it('should render title', () => {
+  it('should render the catalog', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, joes-robot-shop');
+    expect(compiled.querySelector('app-catalog h2')?.textContent).toContain('Friendly Bot');
   });
 });
