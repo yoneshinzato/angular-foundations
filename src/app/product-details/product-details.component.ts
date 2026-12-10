@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { IProduct } from '../product.model';
 import { CurrencyPipe } from '@angular/common';
 
@@ -10,6 +10,7 @@ import { CurrencyPipe } from '@angular/common';
 })
 export class ProductDetailsComponent {
   product!: IProduct;
+  availableInventory = signal(3);
 
   constructor() {
     this.product = {
@@ -23,4 +24,16 @@ export class ProductDetailsComponent {
       discount: 0.2,
     }
   }
+
+  getImageUrl(product: IProduct) {
+    return '/images/robot-parts/' + product.imageName;
+  }
+
+  addToCart(event: MouseEvent) {
+    setTimeout(() => this.availableInventory.update((p) => p - 1), 100);
+
+    console.log(event);
+  }
+
+
 }
